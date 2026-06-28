@@ -1,0 +1,12 @@
+this is a telebirr h5 integration for php
+
+
+Example to use.
+
+//start
+require 'telebirr.php';
+
+$telebirr = new TelebirrService();
+$order = $telebirr->createOrder('Test Order', 100);
+
+$checkoutUrl = $telebirr->generateCheckoutUrl($order['prepay_id']);

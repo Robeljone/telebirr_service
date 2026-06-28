@@ -1,0 +1,14 @@
+{
+    "name": "local/telebirr-service",
+    "description": "Plain PHP Telebirr payment service wrapper.",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.1",
+        "phpseclib/phpseclib": "^3.0"
+    },
+    "autoload": {
+        "classmap": [
+            "telebirr.php"
+        ]
+    }
+}
