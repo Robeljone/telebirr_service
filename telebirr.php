@@ -29,7 +29,7 @@ class TelebirrService
         $this->merchantCode = $config['merchant_code'] ?? self::env('TELEBIRR_SHORT_CODE');
         $this->privateKey = $config['private_key'] ?? self::env('TELEBIRR_PRIVATE_KEY');
         $this->publicKey = $config['public_key'] ?? self::env('TELEBIRR_PUBLIC_KEY');
-        $this->notifyUrl = $config['notify_url'] ?? self::env('TELEBIRR_NOTIFY_URL', 'http://yourdomain.com/api/telebirr/notify');
+        $this->notifyUrl = $config['notify_url'] ?? self::env('TELEBIRR_NOTIFY_URL', 'http://127.0.0.1:8000/');
 
         $this->assertConfigured();
     }
@@ -95,7 +95,7 @@ class TelebirrService
     protected function buildRequest(string $title, float|int|string $amount): array
     {
         $request = [
-            'nonce_str' => uniqid('', true),
+            'nonce_str' => "samplenonce",
             'method' => 'payment.preorder',
             'sign_type' => 'SHA256WithRSA',
             'timestamp' => (string) time(),
